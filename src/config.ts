@@ -1,7 +1,7 @@
 export type FeatherConfig = {
-  debug: boolean
-}
+  debug: boolean;
+};
 
 export const DefaultConfig: FeatherConfig = {
-  debug: false
-} 
+  debug: false,
+};

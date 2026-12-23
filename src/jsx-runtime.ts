@@ -1,17 +1,17 @@
 export const Fragment: unique symbol = Symbol("feather.frag");
 
 export type Props = Record<string, any>;
-export type Component = (props: Props) => Child;
+export type Component = (props: any) => Child;
 export type Child = VNode | string | number | boolean | null | undefined | Child[] | (() => Child);
 export type Key = string | number;
 export type ElementType = string | typeof Fragment | Component;
 
 export type VNode = {
-  type: ElementType,
-  props: Props,
-  children: Child,
-  key?: Key
-}
+  type: ElementType;
+  props: Props;
+  children: Child;
+  key?: Key;
+};
 
 type EventProps<E extends Element> = {
   [K in keyof HTMLElementEventMap as `on${Capitalize<K>}`]?: (
@@ -30,8 +30,12 @@ export namespace JSX {
   export type Element = VNode;
   // What may appear as a tag: intrinsic names, or functions returning any Child
   export type ElementType = keyof IntrinsicElements | Component;
-  export interface ElementChildrenAttribute { children: {} }
-  export interface IntrinsicAttributes { key?: Key }
+  export interface ElementChildrenAttribute {
+    children: {};
+  }
+  export interface IntrinsicAttributes {
+    key?: Key;
+  }
   export type IntrinsicElements = {
     [K in keyof HTMLElementTagNameMap]: HTMLProps<HTMLElementTagNameMap[K]>;
   };
@@ -40,13 +44,13 @@ export namespace JSX {
 export function jsx(type: ElementType, props: Props, key?: Key): JSX.Element {
   const { children, ...rest } = props;
   console.log("[jsx]: ", type);
-  console.log("[jsx]: children", children)
+  console.log("[jsx]: children", children);
   return {
     type,
     props: rest,
     children,
-    key
-  }
+    key,
+  };
 }
 
 export function createElement(

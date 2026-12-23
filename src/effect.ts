@@ -1,10 +1,10 @@
-type Subscribers = Set<Effect<unknown>>
+type Subscribers = Set<Effect<unknown>>;
 
 export type Effect<T> = {
-  run: () => T
-  deps: Set<Subscribers> // set of effects that are subscribed to this one
-  children: Effect<unknown>[] // effects created under this one
-}
+  run: () => T;
+  deps: Set<Subscribers>; // set of effects that are subscribed to this one
+  children: Effect<unknown>[]; // effects created under this one
+};
 
 export let owner: Effect<unknown> | null = null;
 export let observer: Effect<unknown> | null = null;
@@ -35,17 +35,17 @@ export function effect<T>(fn: () => T): T {
       }
     },
     deps: new Set(),
-    children: []
-  }
+    children: [],
+  };
 
   owner?.children.push(e);
-  return e.run()
+  return e.run();
 }
 
 function dispose<T>(e: Effect<T>) {
   for (const subs of e.deps) {
     subs.delete(e);
   }
-  e.children.forEach(c => dispose(c))
-  e.children = []
+  e.children.forEach((c) => dispose(c));
+  e.children = [];
 }

@@ -2,6 +2,14 @@
   "name": "feather",
   "version": "1.0.0",
   "description": "",
+  "keywords": [],
+  "license": "ISC",
+  "author": "",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "type": "module",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -20,34 +28,32 @@
       "default": "./dist/vite.js"
     }
   },
-  "files": [
-    "dist",
-    "src"
-  ],
   "scripts": {
     "build": "rm -rf dist && tsc",
     "dev": "pnpm build && pnpm run \"/^dev:/\"",
     "dev:lib": "tsc --watch --preserveWatchOutput",
     "dev:example": "pnpm --filter example-basic dev",
     "typecheck": "tsc --noEmit",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "devDependencies": {
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  },
+  "peerDependencies": {
+    "vite": "^8.0.0"
+  },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
       "version": "^11.6.0",
       "onFail": "download"
     }
-  },
-  "type": "module",
-  "peerDependencies": {
-    "vite": "^8.0.0"
-  },
-  "devDependencies": {
-    "typescript": "^7.1.2",
-    "vite": "^8.4.5"
   }
 }
