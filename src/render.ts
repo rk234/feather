@@ -37,7 +37,6 @@ function mount(parent: Node, node: Child, before: Node | null, config: FeatherCo
       mount(parent, n, before, config);
     });
   } else if (typeof node === "function") {
-    console.log(parent);
     insert(parent, node, before, config);
   } else {
     const { type, props } = node;
@@ -49,7 +48,6 @@ function mount(parent: Node, node: Child, before: Node | null, config: FeatherCo
         config,
       );
     } else if (typeof type == "string") {
-      console.log(type);
       const el = document.createElement(type);
       bindProps(el, props);
       parent.insertBefore(el, before);

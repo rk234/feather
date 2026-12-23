@@ -43,8 +43,6 @@ export namespace JSX {
 
 export function jsx(type: ElementType, props: Props, key?: Key): JSX.Element {
   const { children, ...rest } = props;
-  console.log("[jsx]: ", type);
-  console.log("[jsx]: children", children);
   return {
     type,
     props: rest,
