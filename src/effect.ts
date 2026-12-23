@@ -46,6 +46,7 @@ function dispose<T>(e: Effect<T>) {
   for (const subs of e.deps) {
     subs.delete(e);
   }
+  e.deps.clear();
   e.children.forEach((c) => dispose(c));
   e.children = [];
 }
