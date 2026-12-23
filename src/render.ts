@@ -1,6 +1,6 @@
 import { DefaultConfig, type FeatherConfig } from "./config.ts";
 import { effect, untrack } from "./effect.ts";
-import type { Child, Props } from "./jsx-runtime.ts";
+import { isVNode, List, type Child, type Key, type ListVNode, type Props, type VNode } from "./jsx-runtime.ts";
 
 function insert(parent: Node, node: () => Child, before: Node | null, config: FeatherConfig) {
   const start = parent.insertBefore(document.createTextNode(""), before);
@@ -27,7 +27,49 @@ function flash(el: Element) {
   );
 }
 
+function moveBefore(start: Node, end: Node, before: Node | null) {
+  while (start.nextSibling !== null && start.nextSibling !== end) {
+    document.moveBefore(start.nextSibling, before)
+  }
+}
+
+function removeRange(start: Node, end: Node) {
+  while (start.nextSibling !== null && start.nextSibling !== end) {
+    start.nextSibling.remove();
+  }
+}
+
+type Row = {
+  start: Node,
+  end: Node,
+  stop: () => void
+}
+
+function mountList<T>(parent: Node, listNode: ListVNode<T>, before: Node | null, config: FeatherConfig) {
+  if (listNode.type !== List) return;
+
+  let rows = new Map<Key, Row>();
+  const { each } = listNode.props;
+  const { children } = listNode;
+
+  effect(() => {
+    const items = each().map(children);
+    const newRows = new Set<Key>(items.map(v => isVNode(v) && v.key ? v.key : Symbol()));
+
+    // remove old rows that no longer exist
+    for (const [key, row] of rows) {
+      if (!newRows.has(key)) {
+        row.stop()
+        removeRange(row.start, row.end);
+      }
+    }
+
+    //TODO: insert or move the remaining rows
+  })
+}
+
 function mount(parent: Node, node: Child, before: Node | null, config: FeatherConfig) {
+  console.log(node);
   if (node === null || node === undefined || typeof node === "boolean") {
     parent.insertBefore(document.createTextNode(""), before);
   } else if (typeof node === "string" || typeof node == "number") {
@@ -53,6 +95,8 @@ function mount(parent: Node, node: Child, before: Node | null, config: FeatherCo
       parent.insertBefore(el, before);
 
       mount(el, node.children, null, config);
+    } else if (type === List) {
+      parent.insertBefore(document.createTextNode("[list]"), before);
     } else {
       mount(parent, node.children, before, config);
     }

@@ -1,14 +1,19 @@
-import type { Child, VNode } from "./jsx-runtime.ts";
+import { List, vnode, type Child, type VNode } from "./jsx-runtime.ts";
 import { memo } from "./memo.ts";
 
-type ForProps<T> = {
+export type ForProps<T> = {
   each: () => T[];
   fallback: Child;
   children: (item: T, index: number) => Child;
 };
 
-export function For<T>({ each, fallback, children }: ForProps<T>) {
-  return <>{() => (each().length === 0 ? fallback : each().map((v, i) => children(v, i)))}</>;
+export function For<T>({ children, ...props }: ForProps<T>) {
+  // return <>{() => (each().length === 0 ? fallback : each().map((v, i) => children(v, i)))}</>;
+  return vnode(
+    List,
+    props,
+    children
+  )
 }
 
 type IfProps<T> = {

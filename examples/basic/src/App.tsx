@@ -1,4 +1,4 @@
-import { state } from "feather";
+import { For, state } from "feather";
 import logo from "../../../assets/logo.svg";
 import logoDark from "../../../assets/logo-dark.svg";
 import { If } from "feather";
@@ -13,12 +13,14 @@ export function App() {
         </picture>
       </h1>
       <Counter />
+      <For each={() => [1, 2, 3]} fallback={<p>empty</p>}>
+        {(i, n) => n}
+      </For>
     </main>
   );
 }
 
 function Counter() {
-  // Updates the DOM by hand until feather has signals.
   const [count, setCount] = state(0);
 
   return (

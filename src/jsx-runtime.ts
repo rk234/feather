@@ -1,10 +1,13 @@
-export const Fragment: unique symbol = Symbol("feather.frag");
+import type { ForProps } from "./components.tsx";
+
+export const Fragment: unique symbol = Symbol.for("feather.frag");
+export const List: unique symbol = Symbol.for("feather.list");
 
 export type Props = Record<string, any>;
 export type Component = (props: any) => Child;
-export type Child = VNode | string | number | boolean | null | undefined | Child[] | (() => Child);
-export type Key = string | number;
-export type ElementType = string | typeof Fragment | Component;
+export type Child = VNode | string | number | boolean | null | undefined | Child[] | ((...args: any[]) => Child);
+export type Key = string | number | symbol;
+export type ElementType = string | typeof Fragment | typeof List | Component;
 
 export type VNode = {
   type: ElementType;
@@ -12,6 +15,35 @@ export type VNode = {
   children: Child;
   key?: Key;
 };
+
+export function isVNode(node: Child): node is VNode {
+  return typeof node === "object" && node !== null && !Array.isArray(node);
+}
+
+export type ListVNode<T> = {
+  type: typeof List,
+  props: ForProps<T>,
+  children: (item: T, index: number) => Child,
+  key?: Key
+}
+
+export function listVNode<T>(props: ForProps<T>, children: (item: T, index: number) => Child, key?: Key): ListVNode<T> {
+  return {
+    type: List,
+    props,
+    children,
+    key
+  }
+}
+
+export function vnode(type: ElementType, props: Props, children: Child, key?: Key): VNode {
+  return {
+    type,
+    props,
+    children,
+    key
+  }
+}
 
 type EventProps<E extends Element> = {
   [K in keyof HTMLElementEventMap as `on${Capitalize<K>}`]?: (
