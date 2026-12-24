@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 445" width="760" height="445" role="img" aria-label="Feather's time relative to React: Update a counter 1,000 times 0.37x, Create 10,000 rows 0.81x, Select 1 of 1,000 rows 0.83x, Remove 1 of 1,000 rows 0.93x, Update every 10th of 1,000 0.93x, Update 1 row of 10,000 0.97x, Create 1,000 rows 0.98x, Replace 1,000 rows 1.03x, Append 1,000 to 1,000 rows 1.03x, Clear 1,000 rows 1.04x, Swap 2 of 1,000 rows 1.04x" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#33445C">
+<text x="0" y="18" font-size="16" font-weight="600">Feather vs. React</text>
+<text x="0" y="39" fill="#5b6878">Time, less is better</text>
+<path d="M214 86V389M379 86V389" stroke="#d5dbe2"/>
+<text x="214" y="79" text-anchor="middle" font-size="12" fill="#5b6878">0</text>
+<text x="379" y="79" text-anchor="middle" font-size="12" fill="#5b6878">0.5×</text>
+<text x="544" y="79" text-anchor="middle" font-size="12" font-weight="600">React = 1×</text>
+<text x="670" y="79" text-anchor="end" font-size="12" fill="#5b6878">Feather</text>
+<text x="758" y="79" text-anchor="end" font-size="12" fill="#5b6878">React</text>
+<text x="202" y="110" text-anchor="end">Update a counter 1,000 times</text>
+<path fill="#0A9BD8" d="M214 98.5H332.9a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H214z"/>
+<text x="670" y="110" text-anchor="end" style="font-variant-numeric:tabular-nums">0.91 ms</text>
+<text x="758" y="110" text-anchor="end" style="font-variant-numeric:tabular-nums" fill="#5b6878">2.46 ms</text>
+<text x="202" y="137" text-anchor="end">Create 10,000 rows</text>
+<path fill="#0A9BD8" d="M214 125.5H477.7a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H214z"/>
+<text x="670" y="137" text-anchor="end" style="font-variant-numeric:tabular-nums">299 ms</text>
+<text x="758" y="137" text-anchor="end" style="font-variant-numeric:tabular-nums" fill="#5b6878">369 ms</text>
+<text x="202" y="164" text-anchor="end">Select 1 of 1,000 rows</text>
+<path fill="#0A9BD8" d="M214 152.5H485.5a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H214z"/>
+<text x="670" y="164" text-anchor="end" style="font-variant-numeric:tabular-nums">0.67 ms</text>
+<text x="758" y="164" text-anchor="end" style="font-variant-numeric:tabular-nums" fill="#5b6878">0.80 ms</text>
+<text x="202" y="191" text-anchor="end">Remove 1 of 1,000 rows</text>
+<path fill="#0A9BD8" d="M214 179.5H515.8a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H214z"/>
+<text x="670" y="191" text-anchor="end" style="font-variant-numeric:tabular-nums">3.28 ms</text>
+<text x="758" y="191" text-anchor="end" style="font-variant-numeric:tabular-nums" fill="#5b6878">3.54 ms</text>
+<text x="202" y="218" text-anchor="end">Update every 10th of 1,000</text>
+<path fill="#0A9BD8" d="M214 206.5H518.1a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H214z"/>
+<text x="670" y="218" text-anchor="end" style="font-variant-numeric:tabular-nums">8.57 ms</text>
+<text x="758" y="218" text-anchor="end" style="font-variant-numeric:tabular-nums" fill="#5b6878">9.17 ms</text>
+<text x="202" y="245" text-anchor="end">Update 1 row of 10,000</text>
+<path fill="#0A9BD8" d="M214 233.5H530.4a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H214z"/>
+<text x="670" y="245" text-anchor="end" style="font-variant-numeric:tabular-nums">30.1 ms</text>
+<text x="758" y="245" text-anchor="end" style="font-variant-numeric:tabular-nums" fill="#5b6878">31.0 ms</text>
+<text x="202" y="272" text-anchor="end">Create 1,000 rows</text>
+<path fill="#0A9BD8" d="M214 260.5H533.0a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H214z"/>
+<text x="670" y="272" text-anchor="end" style="font-variant-numeric:tabular-nums">22.9 ms</text>
+<text x="758" y="272" text-anchor="end" style="font-variant-numeric:tabular-nums" fill="#5b6878">23.4 ms</text>
+<text x="202" y="299" text-anchor="end">Replace 1,000 rows</text>
+<path fill="#0A9BD8" d="M214 287.5H548.3a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H214z"/>
+<text x="670" y="299" text-anchor="end" style="font-variant-numeric:tabular-nums">28.3 ms</text>
+<text x="758" y="299" text-anchor="end" style="font-variant-numeric:tabular-nums" fill="#5b6878">27.6 ms</text>
+<text x="202" y="326" text-anchor="end">Append 1,000 to 1,000 rows</text>
+<path fill="#0A9BD8" d="M214 314.5H550.6a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H214z"/>
+<text x="670" y="326" text-anchor="end" style="font-variant-numeric:tabular-nums">25.9 ms</text>
+<text x="758" y="326" text-anchor="end" style="font-variant-numeric:tabular-nums" fill="#5b6878">25.1 ms</text>
+<text x="202" y="353" text-anchor="end">Clear 1,000 rows</text>
+<path fill="#0A9BD8" d="M214 341.5H553.8a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H214z"/>
+<text x="670" y="353" text-anchor="end" style="font-variant-numeric:tabular-nums">5.50 ms</text>
+<text x="758" y="353" text-anchor="end" style="font-variant-numeric:tabular-nums" fill="#5b6878">5.28 ms</text>
+<text x="202" y="380" text-anchor="end">Swap 2 of 1,000 rows</text>
+<path fill="#0A9BD8" d="M214 368.5H554.0a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H214z"/>
+<text x="670" y="380" text-anchor="end" style="font-variant-numeric:tabular-nums">22.7 ms</text>
+<text x="758" y="380" text-anchor="end" style="font-variant-numeric:tabular-nums" fill="#5b6878">21.8 ms</text>
+<path d="M544 86V389" stroke="#33445C" stroke-width="1.5"/>
+<text x="0" y="417" font-size="12" fill="#5b6878">Median time including layout, not paint. React 19.3.1 with memoized, keyed rows.</text>
+<text x="0" y="434" font-size="12" fill="#5b6878">Headless Chromium on AMD Ryzen 7 PRO 7840U. Gaps under about 10% are roughly even.</text>
+</svg>

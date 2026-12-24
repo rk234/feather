@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 122" width="760" height="122" role="img" aria-label="Bundle size: Feather 1.5 kB, React 69.3 kB" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" fill="#33445C">
+<text x="0" y="18" font-size="16" font-weight="600">Bundle size</text>
+<text x="0" y="39" fill="#5b6878">Minified and gzipped, less is better</text>
+<path d="M214 54V116" stroke="#d5dbe2"/>
+<text x="202" y="76" text-anchor="end">Feather</text>
+<path fill="#0A9BD8" d="M214 64.5H220.1a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H214z"/>
+<text x="234.1" y="76" >1.5 kB</text>
+<text x="202" y="103" text-anchor="end">React + React DOM</text>
+<path fill="#8a96a5" d="M214 91.5H680.0a4 4 0 0 1 4 4v6a4 4 0 0 1 -4 4H214z"/>
+<text x="694.0" y="103" >69.3 kB</text>
+</svg>
