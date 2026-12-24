@@ -5,3 +5,4 @@ export { state } from "./state.ts";
 export { memo } from "./memo.ts";
 export { effect } from "./effect.ts";
 export * from "./components.tsx";
+export * from "./context.ts"

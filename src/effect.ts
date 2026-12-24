@@ -4,6 +4,7 @@ export type Effect<T> = {
   run: () => T;
   deps: Set<Subscribers>; // set of effects that are subscribed to this one
   children: Effect<unknown>[]; // effects created under this one
+  contexts: Map<symbol, any>;
 };
 
 export let owner: Effect<unknown> | null = null;
@@ -36,6 +37,7 @@ export function effect<T>(fn: () => T): T {
     },
     deps: new Set(),
     children: [],
+    contexts: owner?.contexts ?? new Map(),
   };
 
   owner?.children.push(e);
@@ -48,6 +50,7 @@ export function scope<T>(parent: Effect<any> | null, fn: () => T): () => void {
     run: () => {},
     deps: new Set(),
     children: [],
+    contexts: parent?.contexts ?? new Map(),
   };
   parent?.children.push(e);
   let prevOwner = owner;
