@@ -33,6 +33,7 @@
     "dev": "pnpm build && pnpm run \"/^dev:/\"",
     "dev:lib": "tsc --watch --preserveWatchOutput",
     "dev:example": "pnpm --filter example-basic dev",
+    "bench": "pnpm --filter feather-bench bench",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",

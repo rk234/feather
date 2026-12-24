@@ -1,2 +1,5 @@
 packages:
   - "examples/*"
+  - "bench"
+allowBuilds:
+  esbuild: false # works without its install script
