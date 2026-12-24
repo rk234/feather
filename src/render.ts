@@ -82,7 +82,7 @@ function mountList<T>(parent: Node, listNode: ListVNode<T>, before: Node | null,
 
     const items = each().map(children);
 
-    const key = (v: Child) => isVNode(v) && v.key ? v.key : Symbol();
+    const key = (v: Child) => isVNode(v) && v.key !== undefined ? v.key : Symbol();
     const newRowKeys = new Set<Key>(items.map(key));
     const newRows = new Map<Key, Row>();
     let cursor: Node | null = end;
@@ -99,9 +99,9 @@ function mountList<T>(parent: Node, listNode: ListVNode<T>, before: Node | null,
     for (let i = items.length - 1; i >= 0; i--) {
       const item = items[i];
       const k = key(item);
-      if (rows.has(k)) { // existing row, need to movek
+      if (rows.has(k)) { // existing row, move it only if out of place
         const row = rows.get(k)!
-        moveBefore(row.start, row.end, cursor)
+        if (row.end.nextSibling !== cursor) moveBefore(row.start, row.end, cursor)
         cursor = row.start
         newRows.set(k, row);
       } else { // new row
