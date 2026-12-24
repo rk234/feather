@@ -135,6 +135,33 @@ function Fruits() {
 }
 ```
 
+### Context
+
+Context provides a value to every component below a provider.
+
+```tsx
+import { createContext, state } from "feather";
+
+const [ThemeProvider, useTheme] = createContext<() => string>();
+
+function App() {
+  const [theme, setTheme] = state("light");
+
+  return (
+    <ThemeProvider value={theme}>
+      <Label />
+      <button onClick={() => setTheme("dark")}>Go dark</button>
+    </ThemeProvider>
+  );
+}
+
+function Label() {
+  const theme = useTheme();
+  return <p>Theme: {theme}</p>;
+}
+```
+Note that you need to pass a getter to keep the value reactive. The closest provider takes precedence when nested.
+
 ## Examples
 
 The todo example among others can be found in [`examples`](examples). To run the todo example:

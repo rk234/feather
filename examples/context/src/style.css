@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+/* Logo palette. brand-strong is a darker brand blue that keeps white text readable. */
+@theme {
+  --color-brand: #0a9bd8;
+  --color-brand-strong: #0777a6;
+  --color-ink: #33445c;
+  --color-night: #0f1b2d;
+}
