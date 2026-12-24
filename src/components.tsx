@@ -9,11 +9,7 @@ export type ForProps<T> = {
 
 export function For<T>({ children, ...props }: ForProps<T>) {
   // return <>{() => (each().length === 0 ? fallback : each().map((v, i) => children(v, i)))}</>;
-  return vnode(
-    List,
-    props,
-    children
-  )
+  return vnode(List, props, children);
 }
 
 type IfProps<T> = {

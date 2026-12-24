@@ -5,7 +5,15 @@ export const List: unique symbol = Symbol.for("feather.list");
 
 export type Props = Record<string, any>;
 export type Component = (props: any) => Child;
-export type Child = VNode | string | number | boolean | null | undefined | Child[] | ((...args: any[]) => Child);
+export type Child =
+  | VNode
+  | string
+  | number
+  | boolean
+  | null
+  | undefined
+  | Child[]
+  | ((...args: any[]) => Child);
 export type Key = string | number | symbol;
 export type ElementType = string | typeof Fragment | typeof List | Component;
 
@@ -21,19 +29,23 @@ export function isVNode(node: Child): node is VNode {
 }
 
 export type ListVNode<T> = {
-  type: typeof List,
+  type: typeof List;
+  props: ForProps<T>;
+  children: (item: T, index: number) => Child;
+  key?: Key;
+};
+
+export function listVNode<T>(
   props: ForProps<T>,
   children: (item: T, index: number) => Child,
-  key?: Key
-}
-
-export function listVNode<T>(props: ForProps<T>, children: (item: T, index: number) => Child, key?: Key): ListVNode<T> {
+  key?: Key,
+): ListVNode<T> {
   return {
     type: List,
     props,
     children,
-    key
-  }
+    key,
+  };
 }
 
 export function vnode(type: ElementType, props: Props, children: Child, key?: Key): VNode {
@@ -41,8 +53,8 @@ export function vnode(type: ElementType, props: Props, children: Child, key?: Ke
     type,
     props,
     children,
-    key
-  }
+    key,
+  };
 }
 
 type EventProps<E extends Element> = {

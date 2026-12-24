@@ -45,7 +45,7 @@ export function effect<T>(fn: () => T): T {
 // runs function within a new effect scope under owner
 export function scope<T>(parent: Effect<any> | null, fn: () => T): () => void {
   const e: Effect<void> = {
-    run: () => { },
+    run: () => {},
     deps: new Set(),
     children: [],
   };
@@ -55,10 +55,10 @@ export function scope<T>(parent: Effect<any> | null, fn: () => T): () => void {
   observer = null;
   owner = e;
   try {
-    fn()
+    fn();
   } finally {
     owner = prevOwner;
-    observer = prevObserver
+    observer = prevObserver;
   }
   return () => {
     dispose(e);

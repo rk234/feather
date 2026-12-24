@@ -27,21 +27,27 @@ function flash(el: Element) {
   );
 }
 
-function createRow(owner: Effect<any> | null, parent: Node, node: Child, before: Node | null, config: FeatherConfig): Row {
+function createRow(
+  owner: Effect<any> | null,
+  parent: Node,
+  node: Child,
+  before: Node | null,
+  config: FeatherConfig,
+): Row {
   const start = parent.insertBefore(document.createTextNode(""), before);
   const end = parent.insertBefore(document.createTextNode(""), before);
   const stop = scope(owner, () => mount(parent, node, end, config));
-  return { start, end, stop }
+  return { start, end, stop };
 }
 
 function moveBefore(start: Node, end: Node, before: Node | null) {
   let curr: Node | null = start;
   while (curr !== null && curr !== end) {
     const next: Node | null = curr.nextSibling;
-    curr.parentNode?.moveBefore(curr, before)
+    curr.parentNode?.moveBefore(curr, before);
     curr = next;
   }
-  curr?.parentNode?.moveBefore(end, before)
+  curr?.parentNode?.moveBefore(end, before);
 }
 
 function removeRange(start: Node, end: Node) {
@@ -55,12 +61,17 @@ function removeRange(start: Node, end: Node) {
 }
 
 type Row = {
-  start: Node,
-  end: Node,
-  stop: () => void
-}
+  start: Node;
+  end: Node;
+  stop: () => void;
+};
 
-function mountList<T>(parent: Node, listNode: ListVNode<T>, before: Node | null, config: FeatherConfig) {
+function mountList<T>(
+  parent: Node,
+  listNode: ListVNode<T>,
+  before: Node | null,
+  config: FeatherConfig,
+) {
   if (listNode.type !== List) return;
 
   let rows = new Map<Key, Row>();
@@ -82,7 +93,7 @@ function mountList<T>(parent: Node, listNode: ListVNode<T>, before: Node | null,
 
     const items = each().map(children);
 
-    const key = (v: Child) => isVNode(v) && v.key !== undefined ? v.key : Symbol();
+    const key = (v: Child) => (isVNode(v) && v.key !== undefined ? v.key : Symbol());
     const newRowKeys = new Set<Key>(items.map(key));
     const newRows = new Map<Key, Row>();
     let cursor: Node | null = end;
@@ -90,7 +101,7 @@ function mountList<T>(parent: Node, listNode: ListVNode<T>, before: Node | null,
     // remove old rows that no longer exist
     for (const [key, row] of rows) {
       if (!newRowKeys.has(key)) {
-        row.stop()
+        row.stop();
         removeRange(row.start, row.end);
       }
     }
@@ -99,29 +110,25 @@ function mountList<T>(parent: Node, listNode: ListVNode<T>, before: Node | null,
     for (let i = items.length - 1; i >= 0; i--) {
       const item = items[i];
       const k = key(item);
-      if (rows.has(k)) { // existing row, move it only if out of place
-        const row = rows.get(k)!
-        if (row.end.nextSibling !== cursor) moveBefore(row.start, row.end, cursor)
-        cursor = row.start
+      if (rows.has(k)) {
+        // existing row, move it only if out of place
+        const row = rows.get(k)!;
+        if (row.end.nextSibling !== cursor) moveBefore(row.start, row.end, cursor);
+        cursor = row.start;
         newRows.set(k, row);
-      } else { // new row
-        const row = createRow(parentEffectOwner, parent, item, cursor, config)
+      } else {
+        // new row
+        const row = createRow(parentEffectOwner, parent, item, cursor, config);
         cursor = row.start;
         newRows.set(k, row);
       }
     }
 
     if (items.length === 0) {
-      fallbackRow = createRow(
-        parentEffectOwner,
-        parent,
-        listNode.props.fallback,
-        end,
-        config
-      );
+      fallbackRow = createRow(parentEffectOwner, parent, listNode.props.fallback, end, config);
     }
     rows = newRows;
-  })
+  });
 }
 
 function mount(parent: Node, node: Child, before: Node | null, config: FeatherConfig) {
@@ -151,7 +158,7 @@ function mount(parent: Node, node: Child, before: Node | null, config: FeatherCo
 
       mount(el, node.children, null, config);
     } else if (type === List) {
-      mountList(parent, node as ListVNode<any>, before, config)
+      mountList(parent, node as ListVNode<any>, before, config);
     } else {
       mount(parent, node.children, before, config);
     }
