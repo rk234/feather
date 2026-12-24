@@ -5,7 +5,7 @@
   </picture>
 </h1>
 
-A minimal and performant frontend web framework with fine-grained reactivity and JSX templating. Feather uses signals to make the minimal DOM updates necessary when state changes. It offers similar or better performance compared to React in most use cases (see [benchmarks](#benchmarks)).
+A minimal and performant frontend web framework with fine-grained reactivity and JSX templating. Feather uses signals to make the minimal DOM updates necessary when state changes (no virtual DOM!). It offers similar or better performance compared to React in most use cases (see [benchmarks](#benchmarks)).
 
 <p align="center">
   <picture>
