@@ -3,7 +3,7 @@ import { memo } from "./memo.ts";
 
 export type ForProps<T> = {
   each: () => T[];
-  fallback: Child;
+  fallback?: Child;
   children: (item: T, index: number) => Child;
 };
 

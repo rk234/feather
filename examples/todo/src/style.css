@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+/* Logo palette, with a neutral charcoal for the dark background. */
+@theme {
+  --color-brand: #0a9bd8;
+  --color-brand-strong: #0777a6;
+  --color-ink: #33445c;
+  --color-night: #1c1e22;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+/* Draws a line through each line of text when the surrounding checkbox is ticked. */
+.pen-stroke {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0 1px;
+  transition: background-size 300ms ease-out;
+
+  [aria-checked="true"] & {
+    background-size: 100% 1px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

@@ -1,6 +1,6 @@
 import { DefaultConfig, type FeatherConfig } from "./config.ts";
-import { effect, untrack } from "./effect.ts";
-import { isVNode, List, type Child, type Key, type ListVNode, type Props, type VNode } from "./jsx-runtime.ts";
+import { effect, owner, scope, untrack, type Effect } from "./effect.ts";
+import { isVNode, List, type Child, type Key, type ListVNode, type Props } from "./jsx-runtime.ts";
 
 function insert(parent: Node, node: () => Child, before: Node | null, config: FeatherConfig) {
   const start = parent.insertBefore(document.createTextNode(""), before);
@@ -27,16 +27,31 @@ function flash(el: Element) {
   );
 }
 
+function createRow(owner: Effect<any> | null, parent: Node, node: Child, before: Node | null, config: FeatherConfig): Row {
+  const start = parent.insertBefore(document.createTextNode(""), before);
+  const end = parent.insertBefore(document.createTextNode(""), before);
+  const stop = scope(owner, () => mount(parent, node, end, config));
+  return { start, end, stop }
+}
+
 function moveBefore(start: Node, end: Node, before: Node | null) {
-  while (start.nextSibling !== null && start.nextSibling !== end) {
-    document.moveBefore(start.nextSibling, before)
+  let curr: Node | null = start;
+  while (curr !== null && curr !== end) {
+    const next: Node | null = curr.nextSibling;
+    curr.parentNode?.moveBefore(curr, before)
+    curr = next;
   }
+  curr?.parentNode?.moveBefore(end, before)
 }
 
 function removeRange(start: Node, end: Node) {
-  while (start.nextSibling !== null && start.nextSibling !== end) {
-    start.nextSibling.remove();
+  let curr: Node | null = start;
+  while (curr != null && curr !== end) {
+    const next: ChildNode | null = curr?.nextSibling ?? null;
+    curr?.parentNode?.removeChild(curr);
+    curr = next;
   }
+  curr?.parentNode?.removeChild(end);
 }
 
 type Row = {
@@ -52,24 +67,64 @@ function mountList<T>(parent: Node, listNode: ListVNode<T>, before: Node | null,
   const { each } = listNode.props;
   const { children } = listNode;
 
+  // const start = document.insertBefore(document.createTextNode(""), before);
+  const end = parent.insertBefore(document.createTextNode(""), before);
+
+  let parentEffectOwner = owner;
+  let fallbackRow: Row | null = null;
+
   effect(() => {
+    if (fallbackRow) {
+      fallbackRow.stop();
+      removeRange(fallbackRow.start, fallbackRow.end);
+      fallbackRow = null;
+    }
+
     const items = each().map(children);
-    const newRows = new Set<Key>(items.map(v => isVNode(v) && v.key ? v.key : Symbol()));
+
+    const key = (v: Child) => isVNode(v) && v.key ? v.key : Symbol();
+    const newRowKeys = new Set<Key>(items.map(key));
+    const newRows = new Map<Key, Row>();
+    let cursor: Node | null = end;
 
     // remove old rows that no longer exist
     for (const [key, row] of rows) {
-      if (!newRows.has(key)) {
+      if (!newRowKeys.has(key)) {
         row.stop()
         removeRange(row.start, row.end);
       }
     }
 
-    //TODO: insert or move the remaining rows
+    // insert or move the remaining rows
+    for (let i = items.length - 1; i >= 0; i--) {
+      const item = items[i];
+      const k = key(item);
+      if (rows.has(k)) { // existing row, need to movek
+        const row = rows.get(k)!
+        moveBefore(row.start, row.end, cursor)
+        cursor = row.start
+        newRows.set(k, row);
+      } else { // new row
+        const row = createRow(parentEffectOwner, parent, item, cursor, config)
+        cursor = row.start;
+        newRows.set(k, row);
+      }
+    }
+
+    if (items.length === 0) {
+      fallbackRow = createRow(
+        parentEffectOwner,
+        parent,
+        listNode.props.fallback,
+        end,
+        config
+      );
+    }
+    rows = newRows;
   })
 }
 
 function mount(parent: Node, node: Child, before: Node | null, config: FeatherConfig) {
-  console.log(node);
   if (node === null || node === undefined || typeof node === "boolean") {
     parent.insertBefore(document.createTextNode(""), before);
   } else if (typeof node === "string" || typeof node == "number") {
@@ -96,7 +151,7 @@ function mount(parent: Node, node: Child, before: Node | null, config: FeatherCo
 
       mount(el, node.children, null, config);
     } else if (type === List) {
-      parent.insertBefore(document.createTextNode("[list]"), before);
+      mountList(parent, node as ListVNode<any>, before, config)
     } else {
       mount(parent, node.children, before, config);
     }

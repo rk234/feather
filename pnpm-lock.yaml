@@ -229,6 +229,25 @@ importers:
         specifier: ^8.4.5
         version: 8.4.5(jiti@2.7.0)
 
+  examples/todo:
+    dependencies:
+      feather:
+        specifier: workspace:*
+        version: link:../..
+    devDependencies:
+      '@tailwindcss/vite':
+        specifier: ^4.3.5
+        version: 4.3.5(vite@8.4.5(jiti@2.7.0))
+      tailwindcss:
+        specifier: ^4.3.5
+        version: 4.3.5
+      typescript:
+        specifier: ^7.1.2
+        version: 7.1.2
+      vite:
+        specifier: ^8.4.5
+        version: 8.4.5(jiti@2.7.0)
+
 packages:
 
   '@jridgewell/gen-mapping@0.3.13':

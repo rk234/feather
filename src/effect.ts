@@ -42,7 +42,32 @@ export function effect<T>(fn: () => T): T {
   return e.run();
 }
 
-function dispose<T>(e: Effect<T>) {
+// runs function within a new effect scope under owner
+export function scope<T>(parent: Effect<any> | null, fn: () => T): () => void {
+  const e: Effect<void> = {
+    run: () => { },
+    deps: new Set(),
+    children: [],
+  };
+  parent?.children.push(e);
+  let prevOwner = owner;
+  let prevObserver = observer;
+  observer = null;
+  owner = e;
+  try {
+    fn()
+  } finally {
+    owner = prevOwner;
+    observer = prevObserver
+  }
+  return () => {
+    dispose(e);
+    const i = parent?.children.indexOf(e) ?? -1;
+    if (i !== -1) parent?.children.splice(i, 1);
+  };
+}
+
+export function dispose<T>(e: Effect<T>) {
   for (const subs of e.deps) {
     subs.delete(e);
   }

@@ -53,7 +53,7 @@ type EventProps<E extends Element> = {
 
 type HTMLProps<E extends Element> = EventProps<E> & {
   children?: Child;
-  className?: string;
+  className?: string | (() => string);
   style?: Partial<CSSStyleDeclaration>;
   [attr: string]: unknown;
 };
